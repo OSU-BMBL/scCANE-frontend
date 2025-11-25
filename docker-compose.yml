@@ -1,0 +1,31 @@
+version: "3.9"
+services:
+  sccane-frontend:
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    ports:
+      - 3000:3000
+    environment:
+      - BASE_URL=http://sccane-server:5001
+      - SUBPATH=/sccane
+    volumes:
+      - ./logs:/app/logs
+      - ./tmp:/tmp
+  
+  sccane-server:
+    container_name: sccane-server
+    image: frankfeng78/sccane-server:0.1.8
+    env_file:
+      - .sccane-server.env
+    ports:
+      - 5001:5001
+    volumes:
+      - ./logs:/app/logs
+      - ./tmp:/tmp
+
+networks:
+  default:
+    name: sccane
+
+  
